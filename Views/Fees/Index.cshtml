@@ -1,0 +1,17 @@
+@model IEnumerable<FeeVoucher>
+@{ ViewData["Title"] = "Fees"; }
+<div class="toolbar"><h2>Fee Management</h2></div>
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" method="post" class="panel form-grid">
+        @Html.AntiForgeryToken()
+        <select name="StudentId" asp-items="ViewBag.Students" class="form-select" required><option value="">Select student</option></select>
+        <input name="Month" class="form-control" value="@DateTime.Today.ToString("MMMM yyyy")" placeholder="Month">
+        <input name="Amount" type="number" step="0.01" min="0" class="form-control" placeholder="Fee amount" required>
+        <input name="Discount" type="number" step="0.01" min="0" class="form-control" value="0" placeholder="Discount">
+        <select name="Status" asp-items="Html.GetEnumSelectList<FeeStatus>()" class="form-select"></select>
+        <input name="DueDate" type="date" value="@DateTime.Today.AddDays(10).ToString("yyyy-MM-dd")" class="form-control">
+        <button class="btn btn-primary">Add Fee</button>
+    </form>
+}
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Student</th><th>Month</th><th>Amount</th><th>Discount</th><th>Net</th><th>Status</th><th>Due</th><th></th></tr></thead><tbody>@foreach (var f in Model) { <tr><td>@f.Student?.FullName</td><td>@f.Month</td><td>Rs @f.Amount</td><td>Rs @f.Discount</td><td><b>Rs @f.NetAmount</b></td><td><span class="badge @(f.Status == FeeStatus.Paid ? "text-bg-success" : f.Status == FeeStatus.Partial ? "text-bg-warning" : "text-bg-danger")">@f.Status</span></td><td>@f.DueDate.ToString("dd MMM yyyy")</td><td class="text-end">@if (User.IsInRole("Admin")) { <form asp-action="UpdateStatus" method="post" class="inline-form">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@f.Id"><select name="status" class="form-select form-select-sm" onchange="this.form.submit()" asp-items="Html.GetEnumSelectList<FeeStatus>()"><option selected>@f.Status</option></select></form> }</td></tr> }</tbody></table></div>

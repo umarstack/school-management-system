@@ -1,0 +1,16 @@
+@model IEnumerable<AttendanceRecord>
+@{ ViewData["Title"] = "Attendance"; }
+<div class="toolbar"><h2>Attendance</h2></div>
+@if (!User.IsInRole("Student"))
+{
+    <form asp-action="Mark" method="post" class="panel form-grid">
+        @Html.AntiForgeryToken()
+        <select name="studentId" asp-items="ViewBag.Students" class="form-select" required><option value="">Select student</option></select>
+        <input name="attendanceDate" type="date" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required>
+        <select name="status" asp-items="Html.GetEnumSelectList<AttendanceStatus>()" class="form-select"></select>
+        <input name="remarks" class="form-control" placeholder="Remarks">
+        <button class="btn btn-primary">Save Attendance</button>
+    </form>
+}
+<div class="panel"><div class="calendar">@foreach (var d in Enumerable.Range(0, 35)) { <span>@DateTime.Today.AddDays(-d).Day</span> }</div></div>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Student</th><th>Status</th><th>Remarks</th></tr></thead><tbody>@foreach (var a in Model) { <tr><td>@a.AttendanceDate.ToString("dd MMM yyyy")</td><td>@a.Student?.FullName</td><td><span class="badge @(a.Status == AttendanceStatus.Present ? "text-bg-success" : a.Status == AttendanceStatus.Absent ? "text-bg-danger" : "text-bg-warning")">@a.Status</span></td><td>@a.Remarks</td></tr> }</tbody></table></div>

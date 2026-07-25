@@ -1,0 +1,4 @@
+@model Student
+@{ ViewData["Title"] = "Edit Student"; }
+<h2>Edit Student</h2><form method="post" class="panel">@Html.AntiForgeryToken()<input type="hidden" asp-for="Id"><partial name="_Form" model="Model" /><button class="btn btn-primary">Update Student</button></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

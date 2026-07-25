@@ -1,0 +1,3 @@
+@model Student
+@{ ViewData["Title"] = "Delete Student"; }
+<div class="panel"><h2>Delete @Model.FullName?</h2><p>This action removes the student record.</p><form method="post">@Html.AntiForgeryToken()<button class="btn btn-danger">Confirm Delete</button><a class="btn btn-light" asp-action="Index">Cancel</a></form></div>

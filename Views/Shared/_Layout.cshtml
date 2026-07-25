@@ -1,0 +1,46 @@
+@{
+    var pageTitle = $"{ViewData["Title"]} - SMS";
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@pageTitle</title>
+    <meta name="description" content="SchoolOS is a secure ASP.NET MVC School Management System for student records, attendance, fees, reports and academic analytics.">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="canonical" href="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}")">
+    <meta property="og:title" content="@pageTitle">
+    <meta property="og:description" content="Premium SaaS-style School Management System built with ASP.NET MVC.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/contrast-fixes.css" asp-append-version="true">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand"><i class="bi bi-mortarboard-fill"></i><span>SchoolOS</span></div>
+        <nav>
+            <a asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid"></i>Dashboard</a>
+            @if (User.IsInRole("Admin")) { <a asp-controller="Students" asp-action="Create"><i class="bi bi-person-plus"></i>New Admission</a> }
+            <a asp-controller="Students" asp-action="Index"><i class="bi bi-people"></i>Students</a>
+            <a asp-controller="Teachers" asp-action="Index"><i class="bi bi-person-workspace"></i>Teachers</a>
+            <a asp-controller="Attendance" asp-action="Index"><i class="bi bi-calendar-check"></i>Attendance</a>
+            <a asp-controller="Fees" asp-action="Index"><i class="bi bi-credit-card"></i>Fees</a>
+            @if (!User.IsInRole("Student")) { <a asp-controller="Reports" asp-action="Index"><i class="bi bi-graph-up"></i>Reports</a> }
+            <a asp-controller="Announcements" asp-action="Index"><i class="bi bi-bell"></i>Notices</a>
+        </nav>
+    </aside>
+    <main><header class="topbar"><button class="btn btn-light d-lg-none" id="menu"><i class="bi bi-list"></i></button><div><strong>@User.Identity?.Name</strong><small>@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</small></div><div class="actions"><label class="theme"><input id="themeToggle" type="checkbox"><span></span></label>@if (User.IsInRole("Admin")) { <a class="btn btn-outline-light btn-sm" asp-controller="Admin" asp-action="Settings">Settings</a> }<a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Logout">Logout</a></div></header><section class="content">@RenderBody()</section></main>
+</div>
+<div class="toast-wrap"><div class="toast show"><div class="toast-body">Welcome to SchoolOS</div></div></div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

@@ -1,0 +1,4 @@
+@model Student
+@{ ViewData["Title"] = "Add Student"; }
+<h2>Add Student</h2><form method="post" class="panel">@Html.AntiForgeryToken()<partial name="_Form" model="Model" /><button class="btn btn-primary">Save Student</button></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

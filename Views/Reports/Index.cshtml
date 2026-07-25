@@ -1,0 +1,2 @@
+@{ ViewData["Title"] = "Reports"; }
+<div class="toolbar"><h2>Reports</h2><button onclick="print()" class="btn btn-light">Print</button></div><div class="kpis"><div class="cardx"><span>Student Reports</span><b>@ViewBag.Students</b></div><div class="cardx"><span>Attendance Records</span><b>@ViewBag.Attendance</b></div><div class="cardx"><span>Fee Portfolio</span><b>Rs @ViewBag.Fees</b></div><div class="cardx"><span>Academic Performance</span><b>Live</b></div></div><div class="panel"><a asp-action="Print" class="btn btn-primary">Printable Report</a></div>

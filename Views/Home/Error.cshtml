@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Error";
+    var code = Context.Request.Query["code"];
+    var message = Context.Request.Query["message"].FirstOrDefault();
+}
+<div class="hero" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
+    <div>
+        <h1>Error @code</h1>
+        <p>@(string.IsNullOrEmpty(message) ? "An unexpected error occurred." : Uri.UnescapeDataString(message))</p>
+    </div>
+    <a class="btn btn-light" asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
+</div>
+<div class="panel">
+    <p>If this issue persists, please contact the system administrator.</p>
+    <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Return Home</a>
+</div>
+

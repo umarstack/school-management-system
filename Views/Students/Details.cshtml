@@ -1,0 +1,5 @@
+@model Student
+@{ ViewData["Title"] = "Student Profile"; }
+<div class="profile panel"><img src="@(Model.ProfilePictureUrl ?? "https://placehold.co/120x120")" alt="@Model.FullName profile photo"><div><h2>@Model.FullName</h2><p>@Model.StudentCode | @Model.Course | @Model.Grade</p><button onclick="print()" class="btn btn-light">Print Record</button></div></div>
+<div class="kpis"><div class="cardx"><span>Marks</span><b>@Model.EntryTestMarks</b></div><div class="cardx"><span>Attendance</span><b>@(Model.AttendanceRecords.Any() ? Math.Round(Model.AttendanceRecords.Count(a => a.Status == AttendanceStatus.Present) * 100.0 / Model.AttendanceRecords.Count) : 0)%</b></div><div class="cardx"><span>Fee Vouchers</span><b>@Model.FeeVouchers.Count</b></div></div>
+<div class="panel"><h3>Profile</h3><p>@Model.FatherName, @Model.Email, @Model.PhoneNumber, @Model.Address, @Model.City</p></div>

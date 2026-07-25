@@ -1,0 +1,4 @@
+@model SchoolManagementSystem.ViewModels.RegisterUserViewModel
+@{ ViewData["Title"] = "Register User"; }
+<h2>Create User</h2>
+<form method="post" class="panel form-grid">@Html.AntiForgeryToken()<input asp-for="FullName" class="form-control" placeholder="Full name"><input asp-for="Email" class="form-control" placeholder="Email"><input asp-for="Password" class="form-control" placeholder="Password"><select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()" class="form-select"></select><button class="btn btn-primary">Create</button></form>

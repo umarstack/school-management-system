@@ -1,0 +1,2 @@
+@{ Layout = null; var students = (IEnumerable<Student>)ViewBag.Students; }
+<!doctype html><html><head><title>Student Report</title><link rel="stylesheet" href="/css/site.css"></head><body class="print"><h1>Student Report</h1><table><tr><th>ID</th><th>Name</th><th>Course</th><th>Grade</th></tr>@foreach (var s in students) { <tr><td>@s.StudentCode</td><td>@s.FullName</td><td>@s.Course</td><td>@s.Grade</td></tr> }</table><script>print()</script></body></html>
