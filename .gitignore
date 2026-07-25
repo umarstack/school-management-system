@@ -1,0 +1,40 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+**/bin/**
+**/obj/**
+**/Debug/**
+**/Release/**
+*.csproj.user
+*.dbmdl
+*.jfm
+*.tmp
+*.log
+*.nupkg
+## Visual Studio
+.vs/
+*.sln.ide/
+**.suo
+**.user
+**.sln.docstates
+## JetBrains Rider
+.idea/
+*.sln.iml
+## macOS
+.DS_Store
+## Windows
+Thumbs.db
+## ASP.NET
+wwwroot/lib/
+## Environment
+appsettings.Production.json
+appsettings.Development.json
+## Secret
+*.pfx
+*.password
+
